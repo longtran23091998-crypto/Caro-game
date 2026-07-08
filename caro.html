@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Caro Game Simple</title>
+    <style>
+        body { font-family: monospace; font-size: 24px; padding: 20px; }
+        input[type="button"] { font-size: 16px; padding: 5px 10px; margin-top: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h3>Caro Game Simple</h3>
+    <div id="carogame"></div>
+
+    <script>
+        const b = document.getElementById("carogame");
+        let board = [];
+
+        // Bước 1: Khởi tạo mảng 2 chiều 5x5 chứa toàn số 0
+        for (let i = 0; i < 5; i++) {
+            board[i] = [0, 0, 0, 0, 0]; 
+        }
+
+        // Bước 2: Viết hàm chuyên trách việc hiển thị (Render) bàn cờ ra màn hình
+        function renderBoard() {
+            let data = "";
+            for (let i = 0; i < 5; i++) {
+                data += "<br/>";
+                for (let j = 0; j < 5; j++) {
+                    // Hiển thị giá trị kèm khoảng trống để tạo khoảng cách đều đặn
+                    data += board[i][j] + "&nbsp;&nbsp;&nbsp;&nbsp;";
+                }
+            }
+            // Nối thêm nút bấm xuống cuối bàn cờ
+            data += "<br/><br/><input type='button' value='Change Value' onclick='changeValue()'>";
+            b.innerHTML = data;
+        }
+
+        // Chạy hàm vẽ bàn cờ lần đầu tiên khi vừa tải trang
+        renderBoard();
+
+        // Bước 3: Hàm xử lý khi bấm nút đổi giá trị
+        function changeValue() {
+            // Ép kiểu dữ liệu nhập vào thành số nguyên bằng parseInt() cho chuẩn chỉ
+            let positionX = parseInt(prompt("Nhập chỉ số Hàng (0 -> 4): "));
+            let positionY = parseInt(prompt("Nhập chỉ số Cột (0 -> 4): "));
+
+            // Kiểm tra xem tọa độ nhập vào có hợp lệ hay không (Tránh lỗi sập chương trình)
+            if (positionX >= 0 && positionX < 5 && positionY >= 0 && positionY < 5) {
+                
+                board[positionX][positionY] = "x"; // Cập nhật tọa độ trong mảng dữ liệu
+                renderBoard(); // Gọi hàm vẽ lại bàn cờ với dữ liệu mới tinh!
+                
+            } else {
+                alert("Tọa độ không hợp lệ! Vui lòng nhập số từ 0 đến 4.");
+            }
+        }
+    </script>
+</body>
+</html>
